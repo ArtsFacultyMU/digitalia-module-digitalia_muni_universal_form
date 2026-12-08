@@ -40,6 +40,9 @@ function digitalia_muni_universal_form_tokens($type, $tokens, array $data, array
 		if ($name == "group_ids") {
 			$replacements[$original] = " " . digitalia_muni_group_ids($data["node"]);
 		}
+		if ($name == "platform_code") {
+			$replacements[$original] = " " . digitalia_muni_platform_code();
+		}
 	}
 
 	\Drupal::logger("TEST_TOKEN")->debug(print_r($replacements, TRUE));
@@ -76,4 +79,40 @@ function digitalia_muni_group_ids($node)
         }
 
         return implode("+", $gids);
+}
+
+/**
+ * Gets platform code of current domain
+ *
+ * @return string
+ *   Platform code, empty string when on meta domain
+ */
+function digitalia_muni_platform_code()
+{
+  $host = \Drupal::request()->getHost();
+
+  if ($host == "artefact-devel.phil.muni.cz" ||
+      $host == "artefact.phil.muni.cz") {
+    return "arf";
+  }
+
+  if ($host == "neofig-devel.phil.muni.cz" ||
+      $host == "neofig.phil.muni.cz") {
+    return "nef";
+  }
+
+  if ($host == "pottery-analyses-devel.phil.muni.cz" ||
+      $host == "pottery-analyses.phil.muni.cz") {
+    return "kch";
+  }
+
+  if ($host == "swords-devel.phil.muni.cz" ||
+      $host == "swords.phil.muni.cz") {
+    return "swd";
+  }
+
+  if ($host == "combs-devel.phil.muni.cz" ||
+      $host == "combs.phil.muni.cz") {
+    return "cmb";
+  }
 }

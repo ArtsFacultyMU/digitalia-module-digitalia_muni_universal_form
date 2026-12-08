@@ -8,7 +8,8 @@ use Drupal\group\Entity\Group;
  */
 function digitalia_muni_universal_form_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id)
 {
-	if (!is_null(parseFormIDs()[$form_id])) {
+	$parsed_form_ids = parseFormIDs();
+	if (isset($parsed_form_ids[$form_id]) && !is_null(parseFormIDs()[$form_id])) {
 		alterNodeForm($form, $form_state, $form_id);
 	}
 }
@@ -73,8 +74,6 @@ function alterNodeForm(&$form, \Drupal\Core\Form\FormStateInterface $form_state,
 	$node = \Drupal::routeMatch()->getParameter("node");
 	$user = \Drupal\user\Entity\User::load(\Drupal::currentUser()->id());
 	$group_config = parseGroupConfiguration($node);
-
-	\Drupal::logger("DEV_NODE_FORM")->debug(print_r($group_config, TRUE));
 
 	if ($ief_entity) {
 		$group_config = parseGroupConfiguration($ief_entity);
