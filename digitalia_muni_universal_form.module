@@ -346,4 +346,6 @@ function digitalia_muni_platform_code()
       $host == "combs.phil.muni.cz") {
     return "cmb";
   }
+
+  return "meta";
 }
